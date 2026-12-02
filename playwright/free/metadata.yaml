@@ -1,6 +1,6 @@
 service: free
 engine: playwright-daemon
-engineRevision: 45e530b7d6240abb308810183dbe4f65aae5b6dc
+engineRevision: 94f3b0a400c97406040f6391fdd2e2464c159997
 status: qualified
 coverage: all-available-invoices
 limitations:
@@ -10,7 +10,7 @@ limitations:
 validation:
   synthetic: tests/unattended_engine_probe.py
   realProvider: two-pass-qualified
-  date: '2026-10-30'
+  date: '2026-12-02'
   expectedDocuments: 19
   firstRunNew: 19
   firstRunPdfReadback: 19
@@ -19,6 +19,6 @@ validation:
   firstRunDownloadEvents: 19
   repeatRunClicks: 0
   repeatRunDownloadEvents: 0
-  keySetsSha256: 19ae5ec0f17764ca79f25ed9082bd3fb41971fe661f56e991c554298c9cfa864
+  keySetsSha256: d029f02505a4f5ca6a69833aea0f1d900b25a48326c5cf730af32ee823dd094d
   independentSessions: true
-  recipeSha256: 3f60d4bb026e804913ee44d7e94c0a21ad9d8c5e2a2980c48d0776b460f41eb4
+  recipeSha256: 53b1a72c2462e849752c17ccd54509f79f3be227ac1499126ec77122eb3794a5
