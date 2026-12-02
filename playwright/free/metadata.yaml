@@ -1,24 +1,12 @@
 service: free
 engine: playwright-daemon
-engineRevision: 45e530b7d6240abb308810183dbe4f65aae5b6dc
-status: qualified
+engineRevision: 94f3b0a400c97406040f6391fdd2e2464c159997
+status: experimental
 coverage: all-available-invoices
 limitations:
-- Qualified on one Freebox account with 19 invoices across all available years.
+- The previous recipe collected 19 invoices on one account. The updated login selector requires new real-provider proof.
 - The stable key is the source invoice month and year. Known keys are not downloaded again.
 - Selenium history is not imported. Infra must reconcile prior delivery before production publication.
 validation:
   synthetic: tests/unattended_engine_probe.py
-  realProvider: two-pass-qualified
-  date: '2026-10-30'
-  expectedDocuments: 19
-  firstRunNew: 19
-  firstRunPdfReadback: 19
-  repeatRunNew: 0
-  firstRunClicks: 19
-  firstRunDownloadEvents: 19
-  repeatRunClicks: 0
-  repeatRunDownloadEvents: 0
-  keySetsSha256: 19ae5ec0f17764ca79f25ed9082bd3fb41971fe661f56e991c554298c9cfa864
-  independentSessions: true
-  recipeSha256: 3f60d4bb026e804913ee44d7e94c0a21ad9d8c5e2a2980c48d0776b460f41eb4
+  realProvider: not-run

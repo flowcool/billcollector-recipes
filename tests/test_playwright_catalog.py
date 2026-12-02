@@ -95,8 +95,7 @@ class PlaywrightCatalogTests(unittest.TestCase):
             self.export()
         self.assertEqual(before, self.snapshot())
 
-    def test_qualified_proof_is_bound_to_recipe_and_complete_counts(self):
-        recipe = self.source / "playwright/free/recipe-pw__free.yaml"
+    def qualified_free_proof(self, recipe):
         metadata = recipe.with_name("metadata.yaml")
         proof = yaml.safe_load(metadata.read_text())
         proof.update(status="qualified", coverage="all-available-invoices")
@@ -106,7 +105,12 @@ class PlaywrightCatalogTests(unittest.TestCase):
                                    firstRunClicks=2, firstRunDownloadEvents=2, repeatRunClicks=0,
                                    repeatRunDownloadEvents=0, independentSessions=True, keySetsSha256="a"*64,
                                    recipeSha256=hashlib.sha256(recipe.read_bytes()).hexdigest())
-        metadata.write_text(yaml.safe_dump(proof))
+        return proof
+
+    def test_qualified_proof_is_bound_to_recipe_and_complete_counts(self):
+        recipe = self.source / "playwright/free/recipe-pw__free.yaml"
+        metadata = recipe.with_name("metadata.yaml")
+        metadata.write_text(yaml.safe_dump(self.qualified_free_proof(recipe)))
         self.export()
         before = self.snapshot()
         recipe.write_bytes(recipe.read_bytes() + b"\n# changed recipe\n")
@@ -115,8 +119,10 @@ class PlaywrightCatalogTests(unittest.TestCase):
         self.assertEqual(before, self.snapshot())
 
     def test_repeat_downloads_and_disabled_incremental_are_not_qualified(self):
-        path = self.source / "playwright/free/metadata.yaml"
-        original = yaml.safe_load(path.read_text())
+        recipe = self.source / "playwright/free/recipe-pw__free.yaml"
+        path = recipe.with_name("metadata.yaml")
+        original = self.qualified_free_proof(recipe)
+        path.write_text(yaml.safe_dump(original))
         for field in ("repeatRunClicks", "repeatRunDownloadEvents"):
             proof = yaml.safe_load(path.read_text())
             proof["validation"][field] = 1
@@ -124,7 +130,6 @@ class PlaywrightCatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "two-pass proof"):
                 self.export()
             path.write_text(yaml.safe_dump(original))
-        recipe = path.with_name("recipe-pw__free.yaml")
         body = yaml.safe_load(recipe.read_text())
         body["services"][0]["steps"][-1]["methods"][-1]["arguments"][0]["incremental"] = False
         recipe.write_text(yaml.safe_dump(body))

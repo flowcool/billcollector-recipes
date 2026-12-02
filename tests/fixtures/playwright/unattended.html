@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"></head><body>
-<input id="login_b"><input id="pass_b"><button id="ok">Login</button>
+<form id="log_form" action="do_login.pl" method="post">
+<input id="login_b"><input id="pass_b" type="password"><button type="submit">Se connecter à mon compte Freebox</button>
+</form>
 <a href="/facture_liste.pl" title="Voir toutes mes factures">History</a>
 <div class="listblock accordion open"><li><span class="col"><a href="/facture_pdf.pl?id=one" class="btn_download" title="Télécharger votre facture en PDF">One</a></span><span class="col">Janvier 2026</span></li></div>
 <div class="listblock accordion closed"><li><span class="col"><a href="/facture_pdf.pl?id=two" class="btn_download" title="Télécharger votre facture en PDF">Two</a></span><span class="col">Février 2026</span></li></div>
