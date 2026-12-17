@@ -9,6 +9,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    ignore_usernames:
+      - "renovate[bot]"
   path_instructions:
     - path: "recipes/**/*.yaml"
       instructions: >-
