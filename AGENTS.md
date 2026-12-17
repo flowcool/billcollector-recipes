@@ -7,6 +7,8 @@ recipe. The engine belongs to the `BillCollector` project.
 
 ## Validation
 
+Skip both review bots when Renovate opens the PR and authors every commit. Merge with green CI via `pr-ship`. Keep the lab gate for major dependency or base-image changes.
+
 ```sh
 uv venv .venv
 uv pip install --python .venv/bin/python -r requirements-dev.txt
