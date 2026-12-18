@@ -1,0 +1,120 @@
+services:
+- serviceName: fulli
+  steps:
+  - description: Open the public account page.
+    methods:
+    - method: goto
+      arguments:
+      - url: https://www.fulli.com/customer/login
+    step: 1
+  - description: Reject optional cookies.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#onetrust-reject-all-handler'
+    - method: click
+      arguments:
+      - timeout: 3000
+    graceful: true
+    step: 2
+  - description: Open login when a stale session returns the public homepage.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '.UserAccountMenu a[href="/customer/login"]'
+    - method: click
+      arguments:
+      - timeout: 3000
+    graceful: true
+    step: 3
+  - description: Enter the account credential.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#identifier'
+    - method: fill
+      arguments:
+      - value: '{{USERNAME}}'
+    step: 4
+  - description: Continue to the password form.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#otp-submit-btn'
+    - method: click
+      arguments:
+      - timeout: 30000
+    step: 5
+  - description: Enter the account credential.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#password'
+    - method: fill
+      arguments:
+      - value: '{{PASSWORD}}'
+    step: 6
+  - description: Submit account login.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#pass-submit-btn'
+    - method: click
+      arguments:
+      - timeout: 30000
+    step: 7
+  - description: Reject optional cookies.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#onetrust-reject-all-handler'
+    - method: click
+      arguments:
+      - timeout: 3000
+    graceful: true
+    step: 8
+  - description: Open invoice history.
+    methods:
+    - method: locator
+      arguments:
+      - selector: a.Button[href='/espace-client/factures']
+    - method: click
+      arguments:
+      - timeout: 30000
+    step: 9
+  - description: Load every invoice history page.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#js--transactions-invoices-pager:not(.visually-hidden)'
+    - method: click_until_absent
+      arguments:
+      - progress_selector: '#js--transactions-list li.data-list__item:not(.visually-hidden) a[href^=''/customer-space/invoice/download/'']'
+        max_clicks: 20
+        timeout_ms: 120000
+    step: 10
+  - step: 11
+    description: Bind invoice links to their source billing period.
+    methods:
+    - method: bind_invoice_keys
+      arguments:
+      - locator:
+          selector: "#js--transactions-list li.data-list__item:not(.visually-hidden) a[href^='/customer-space/invoice/download/']"
+        key_from:
+          cell_selector: .InvoiceInfo-list-item-period
+        key_format: month_year
+        incomplete_if:
+          selector: '#js--transactions-list li.data-list__item.visually-hidden'
+  - description: Download every listed invoice PDF.
+    methods:
+    - method: locator
+      arguments:
+      - selector: '#js--transactions-list li.data-list__item:not(.visually-hidden) a[href^=''/customer-space/invoice/download/'']'
+    - method: download_all
+      arguments:
+      - key_attribute: data-bc-invoice-key
+        max_items: 200
+        timeout_ms: 600000
+        event_window_ms: 10000
+        incremental: true
+    step: 12
